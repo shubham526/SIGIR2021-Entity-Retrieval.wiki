@@ -1,8 +1,8 @@
-Shubham Chatterjee and Laura Dietz. 2021. Entity Retrieval Using Fine-Grained Entity Aspects. In _Proceedings of the 44th International ACM SIGIR Conference on Research and Development in Information Retrieval (SIGIR ’21)._
+Shubham Chatterjee and Laura Dietz. 2021. [Entity Retrieval Using Fine-Grained Entity Aspects](https://www.cs.unh.edu/~sc1242/publications/pdf/sigir2021.pdf). In [_Proceedings of the 44th International ACM SIGIR Conference on Research and Development in Information Retrieval (SIGIR ’21)_](https://dl.acm.org/doi/proceedings/10.1145/3404835).
 
-This is an online appendix for the paper. This page contains
+This is an online appendix for the paper. This page contains:
 - Instructions on how to execute the code. 
-- Additional resources developed for this paper, including links to an aspect-linked version of the corpus from [TREC Complex Answer Retrieval (CAR)](http://trec-car.cs.unh.edu/). 
+- Links to datasets used and additional resources developed for this paper, including an aspect-linked version of the corpus from [TREC Complex Answer Retrieval (CAR)](http://trec-car.cs.unh.edu/). 
 
 Shield: [![CC BY-SA 4.0][cc-by-sa-shield]][cc-by-sa]
 
@@ -16,14 +16,26 @@ All data associated with this work is licensed and released under a
 [cc-by-sa-shield]: https://img.shields.io/badge/License-CC%20BY--SA%204.0-lightgrey.svg
 
 ## 1. Downloads
-1. **Datasets.** We use two datasets in our work:
-- **TREC CAR.** Click [here](http://trec-car.cs.unh.edu/datareleases/) to download the official TREC CAR benchmarks. The experiments in the paper are based on the following two benchmarks: `benchmarkY1-train` and `benchmarkY2-test`. Please download these datasets and the associated qrels. 
-- **Entity Aspect Linking.** Click [here](https://www.cs.unh.edu/~dietz/eal-dataset-2020/entity-aspect-linking-2020.html) to download the EAL dataset.
-2. **Aspect Linked Corpus.** Click [here](https://www.cs.unh.edu/~dietz/eal-linked-wiki-paragraphs-v0.9/) for more information on entity aspects and to download the aspect-linked TREC CAR corpus used in this work.
-3. **Our features and Other Data.**
+### 1.1. Datasets
+We use two datasets in this work:
+
+| Dataset | Paper | Link |
+|:--------|:------|:-----|
+| TREC Complex Answer Retrieval (CAR) | [Paper](https://trec.nist.gov/pubs/trec26/papers/Overview-CAR.pdf)|[Data Release](http://trec-car.cs.unh.edu/datareleases/) |
+| Entity Aspect Linking | [Paper](https://dl.acm.org/doi/pdf/10.1145/3340531.3412875?casa_token=bNgvzT92kXEAAAAA:2Tb4gn9b8H_yR7SMvrj5z1b69PBAqqM1O3WzyDKxvNG7FlFMx4MGPhVtn0osP7cg3z2LaCKx9js) |[Data Release](https://www.cs.unh.edu/~dietz/eal-linked-wiki-paragraphs-v0.9/) |
+
+We use two subsets from CAR: **BenchmarkY1-Train** and **BenchmarkY2-Test**. Please download the two benchmarks and the associated ground truth data from the official release of TREC CAR (link above). 
+
+
+### 1.2. Resources For This Work
+
+1. **Aspect Linked Corpus.** Click [here](https://www.cs.unh.edu/~dietz/eal-linked-wiki-paragraphs-v0.9/) for more information on entity aspects and to download the aspect-linked TREC CAR corpus used in this work.
+2. **Our features and Other Data.**
 Click [here](https://unh.box.com/s/oj9bsxlfl5cwusi9iboo61rib1di3lhd) to download a tar file that contains the passage rankings, entity rankings, support passage rankings, various ground truth files, feature files, etc. used in this work. 
 
 ## 2. Necessary Installations
+
+
 
 **Coding.** The code is partially in Java and partially in Python. Hence, you would also need both Java and Python installed on your system. The code has been tested using **Java openJDK 13** and **Python 3.7**. 
 
@@ -274,6 +286,9 @@ Using a query and each index above, we produce entity rankings using the followi
 ## 5. Learning-to-rank and ENT-Rank
 - We perform our learning-to-rank experiments using the toolkit `ranklips`. Read about it [here](https://www.cs.unh.edu/~dietz/rank-lips/).
 - We use an easy-to-use ranklips version of [ENT-Rank](https://www.cs.unh.edu/~dietz/appendix/ent-rank/) called `ent-ranklips`. Read about it [here](https://www.cs.unh.edu/~dietz/ent-rank-lips/). 
+
+## Acknowledgement
+This material is based upon work supported by the National Science Foundation under Grant No. 1846017. Any opinions, findings, and conclusions, or recommendations expressed in this material are those of the author(s) and do not necessarily reflect the views of the National Science Foundation.
 
 
 ## Cite 
