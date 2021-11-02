@@ -168,7 +168,8 @@ python3 create_query_annotations.py --queries $queries_file --save $output_file
 - `entity_id`: Id of the entity in Wikipedia (not the same as CAR entity-ids).
 - `entity_name`: Title of the Wikipedia page of the entity.
 - `score`: Annotation accuracy.
-` `mention`: Anchor text of the entity mentioned in the query.
+- `mention`: Anchor text of the entity mentioned in the query.
+
 The entity annotation can be loaded using Python's `json` module: `json.loads(annotation)`. 
 
 ### 3.5. Create an entity support passage run file
