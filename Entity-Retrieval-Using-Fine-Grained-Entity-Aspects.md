@@ -172,7 +172,7 @@ java -jar SIGIR2021-Short-Final-Code-Release-1.0-SNAPSHOT-jar-with-dependencies.
 - `aspect_to_entity_file`: File containing mapping from EntityAspectIs to EntityId.
 - `top_k`: Top-K aspects for each query.
 
-## Learning-to-rank and ENT-Rank
+## 5. Learning-to-rank and ENT-Rank
 - We perform our learning-to-rank experiments using the toolkit `ranklips`. Read about it [here](https://www.cs.unh.edu/~dietz/rank-lips/).
 - We use an easy-to-use ranklips version of [ENT-Rank](https://www.cs.unh.edu/~dietz/appendix/ent-rank/) called `ent-ranklips`. Read about it [here](https://www.cs.unh.edu/~dietz/ent-rank-lips/). 
 
