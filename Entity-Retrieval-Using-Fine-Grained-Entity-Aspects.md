@@ -22,7 +22,7 @@ We use two datasets in this work:
 | Dataset | Paper | Link |
 |:--------|:------|:-----|
 | TREC Complex Answer Retrieval (CAR) | [Paper](https://trec.nist.gov/pubs/trec26/papers/Overview-CAR.pdf)|[Data Release](http://trec-car.cs.unh.edu/datareleases/) |
-| Entity Aspect Linking | [Paper](https://dl.acm.org/doi/pdf/10.1145/3340531.3412875?casa_token=bNgvzT92kXEAAAAA:2Tb4gn9b8H_yR7SMvrj5z1b69PBAqqM1O3WzyDKxvNG7FlFMx4MGPhVtn0osP7cg3z2LaCKx9js) |[Data Release](https://www.cs.unh.edu/~dietz/eal-linked-wiki-paragraphs-v0.9/) |
+| Entity Aspect Linking | [Paper](https://dl.acm.org/doi/pdf/10.1145/3340531.3412875?casa_token=bNgvzT92kXEAAAAA:2Tb4gn9b8H_yR7SMvrj5z1b69PBAqqM1O3WzyDKxvNG7FlFMx4MGPhVtn0osP7cg3z2LaCKx9js) |[Data Release](https://www.cs.unh.edu/~dietz/eal-dataset-2020/) |
 
 We use two subsets from CAR: **BenchmarkY1-Train** and **BenchmarkY2-Test**. Please download the two benchmarks and the associated ground truth data from the official release of TREC CAR (link above). 
 
