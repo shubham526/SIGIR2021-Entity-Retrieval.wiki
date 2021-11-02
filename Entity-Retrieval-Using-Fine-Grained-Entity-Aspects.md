@@ -20,7 +20,7 @@ All data associated with this work is licensed and released under a
 - **TREC CAR.** Click [here](http://trec-car.cs.unh.edu/datareleases/) to download the official TREC CAR benchmarks. The experiments in the paper are based on the following two benchmarks: `benchmarkY1-train` and `benchmarkY2-test`. Please download these datasets and the associated qrels. 
 - **Entity Aspect Linking.** Click [here](https://www.cs.unh.edu/~dietz/eal-dataset-2020/entity-aspect-linking-2020.html) to download the EAL dataset.
 2. **Aspect Linked Corpus.** Click [here](https://www.cs.unh.edu/~dietz/eal-linked-wiki-paragraphs-v0.9/) for more information on entity aspects and to download the aspect-linked TREC CAR corpus used in this work.
-3. **Our features and other data**
+3. **Our features and Other Data.**
 Click [here](https://unh.box.com/s/oj9bsxlfl5cwusi9iboo61rib1di3lhd) to download a tar file that contains the passage rankings, entity rankings, support passage rankings, various ground truth files, feature files, etc. used in this work. 
 
 ## 2. Necessary Installations
@@ -38,10 +38,10 @@ Click [here](https://unh.box.com/s/oj9bsxlfl5cwusi9iboo61rib1di3lhd) to download
 
 The python scripts have a help function which may be called using the `--help` option with then script. For example, `python bert_entity_rerank.py --help`.
 
-## 3. Create the initial resources
+## 3. Create The Initial Resources
 Before running the code to produce the runs files (features), we need several resources such as an index of all paragraphs in the TREC CAR corpus, index of all aspects in the aspect catalog, etc. Below, we show how to create these resources. 
 
-### 3.1. Create Lucene index of aspect-linked TREC CAR corpus
+### 3.1. Create a Lucene Index of Aspect-linked CAR Corpus
 Download the aspect-linked TREC CAR corpus from the link above. An index of this corpus can be created as follows:
 ```java
 java -jar SIGIR2021-Short-Final-Code-Release-1.0-SNAPSHOT-jar-with-dependencies.jar index-corpus $path_to_corpus_dir $index
@@ -107,7 +107,7 @@ The index is created using Lucene. We use Lucene v8.7.0 in this work.
     }
 ```
 
-### 3.2. Create a Lucene index of the aspect catalog
+### 3.2. Create a Lucene Index of the Aspect Catalog
 The aspect catalog can be found in the EAL dataset (link above). An index of this catalog can be created as follows:
 ```
 java -jar SIGIR2021-Short-Final-Code-Release-1.0-SNAPSHOT-jar-with-dependencies.jar index-catalog $path_to_catalog_dir $index
@@ -118,27 +118,58 @@ The index created above contains the following information:
 - `Text`: Text of the aspect, i.e., the text from the section on the Wikipedia page of the linked entity.
 - `Entities`: JSON-encoded strings representing entities in the aspect. 
 
-### 3.3. Create a TSV file of mappings from QueryIds/EntityIds/AspectIds to QueryNames/EntityNames/EntityIds
-The corresponding python scripts can be used for this purpose.
+### 3.3. Create a TSV File of Mappings 
+1. Mapping from QueryIds to QueryNames
 ```
 python3 create_query_id_to_name_mapping.py --outlines $outlines_file --output $output_file --query-model $query_model
-python3 create_entity_id_to_name_mapping.py --corpus $paragraph_cbor --save $output_file 
-python3 create_aspect_id_to_entity_mapping.py --corpus-dir $corpus_dir --save $output_file 
 ```
 - `outlines_file`: Available with the TREC CAR dataset. We need to use the outlines file corresponding to the benchmark we are using. For example, for **BenchmarkY1-Train**, the outlines file to be used is **train.pages.cbor-outlines.cbor**. 
 - `query_model`: Should be either `title` (for page-level queries) or `section` (for section-level queries). 
+
+2. Mapping from EntityIds to EntityNames
+```
+python3 create_entity_id_to_name_mapping.py --corpus $paragraph_cbor --save $output_file 
+```
 - `paragraph_cbor`: `paragraphCorpus` available with the TREC CAR dataset. 
+
+3. Mapping from AspectIds to EntityIds
+```
+python3 create_aspect_id_to_entity_mapping.py --corpus-dir $corpus_dir --save $output_file 
+```
 - `corpus_dir`: The directory containing the aspect-linked CAR corpus.
 
-Note that the above scripts write the output in a TSV format, hence the file names should end with `.tsv`. 
+**Note.** The above scripts write the output in a TSV format, hence the file names should end with `.tsv`. 
 
-### 3.4. Create a TSV file of query annotations
+**Reading TSV files.** TSV files can be read easily using `pandas` in Python as follows: `pandas.read_csv('myfile.tsv', sep='\t')`. Below, we provide a code snippet to read TSV files into a Python `dict`. 
+```python
+def read_tsv(file: str) -> Dict[str, str]:
+    res = {}
+    with open(file, 'r') as f:
+        for line in f:
+            parts = line.split('\t')
+            key = parts[0]
+            value = parts[1]
+            res[key] = value
+    return res
+```
+Analogously, `read_tsv` may also be written in another language such as Java.
+
+### 3.4. Create a TSV File of Query Annotations
 The baselines _Wiki2Vec-ReRank_ and _BERT-ReRank_ in the paper need entity link annotations for the queries. We use TagMe entity linker for this purpose.
 ```
 python3 create_query_annotations.py --queries $queries_file --save $output_file
 ```
 - `queries_file`: The QueryId to QueryName mapping file created above. 
 - `output_file`: A `.tsv` file.
+
+**Annotation.** The TSV file contains a JSON-encoded string for each query. The JSON string is a list of key-value pairs representing information about each entity in the query. The following information about each entity is available:
+- `begin`: Starting character offset where the entity is found (included).
+- `end`: Ending character offset where the entity is found (excluded).
+- `entity_id`: Id of the entity in Wikipedia (not the same as CAR entity-ids).
+- `entity_name`: Title of the Wikipedia page of the entity.
+- `score`: Annotation accuracy.
+` `mention`: Anchor text of the entity mentioned in the query.
+The entity annotation can be loaded using Python's `json` module: `json.loads(annotation)`. 
 
 ### 3.5. Create an entity support passage run file
 ```
