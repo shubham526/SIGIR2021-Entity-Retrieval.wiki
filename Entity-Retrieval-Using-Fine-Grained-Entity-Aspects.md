@@ -177,7 +177,7 @@ java -jar SIGIR2021-Short-Final-Code-Release-1.0-SNAPSHOT-jar-with-dependencies.
 - `catalog_index`: Path to the catalog index.
 - `query_id_to_name_file`: File containing mappings from QueryIds to QueryNames.
 - `save_dir`: Directory where the run file would be saved.
-- `aspect_to_entity_file`: File containing mapping from EntityAspectIs to EntityId (Section [3.3](https://github.com/shubham526/SIGIR2021-Entity-Retrieval/wiki/Entity-Retrieval-Using-Fine-Grained-Entity-Aspects/_edit#33-create-a-tsv-file-of-mappings-from-queryidsentityidsaspectids-to-querynamesentitynamesentityids)).
+- `aspect_to_entity_file`: File containing mapping from EntityAspectIs to EntityId (Section [3.3](https://github.com/shubham526/SIGIR2021-Entity-Retrieval/wiki/Entity-Retrieval-Using-Fine-Grained-Entity-Aspects#33-create-a-tsv-file-of-mappings-from-queryidsentityidsaspectids-to-querynamesentitynamesentityids)).
 - `top_k`: Top-K aspects for each query.
 
 ### 4.2. Aspect Features
@@ -207,7 +207,7 @@ java -jar SIGIR2021-Short-Final-Code-Release-1.0-SNAPSHOT-jar-with-dependencies.
 - `passage_ranking`: Candidate passage ranking.
 - `output_dir`: Directory where run file would be written.
 - `stop_words_file`: File containing a list of stop words. We provide this with our downloads.
-- `query_id_to_name_file`: File containing mapping from QueryIds to QueryNames (Section [3.3](https://github.com/shubham526/SIGIR2021-Entity-Retrieval/wiki/Entity-Retrieval-Using-Fine-Grained-Entity-Aspects/_edit#33-create-a-tsv-file-of-mappings-from-queryidsentityids-to-querynamesentitynames)).
+- `query_id_to_name_file`: File containing mapping from QueryIds to QueryNames (Section [3.3](https://github.com/shubham526/SIGIR2021-Entity-Retrieval/wiki/Entity-Retrieval-Using-Fine-Grained-Entity-Aspects#33-create-a-tsv-file-of-mappings-from-queryidsentityidsaspectids-to-querynamesentitynamesentityids)).
 - `omit_query_terms`: Whether or not to include query terms for expansion. Possible values: _"yes"_ (corresponds to an RM1-style QE) or _"no"_ (corresponds to an RM3-style QE). 
 - `take_k_terms`: Number of expansion terms to use. We use 100.
 - `take_k_docs`: Number of expansion passages to use. We use 50.
