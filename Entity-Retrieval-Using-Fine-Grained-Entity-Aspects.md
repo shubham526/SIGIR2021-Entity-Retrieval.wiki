@@ -2,7 +2,7 @@ Shubham Chatterjee and Laura Dietz. 2021. [Entity Retrieval Using Fine-Grained E
 
 This is an online appendix for the paper. This page contains:
 - Instructions on how to execute the code. 
-- Links to datasets used and additional resources developed for this paper, including an aspect-linked version of the corpus from [TREC Complex Answer Retrieval (CAR)](http://trec-car.cs.unh.edu/). 
+- Links to datasets used and additional resources developed for this paper.
 
 Shield: [![CC BY-SA 4.0][cc-by-sa-shield]][cc-by-sa]
 
