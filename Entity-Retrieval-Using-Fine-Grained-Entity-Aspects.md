@@ -118,15 +118,17 @@ The index created above contains the following information:
 - `Text`: Text of the aspect, i.e., the text from the section on the Wikipedia page of the linked entity.
 - `Entities`: JSON-encoded strings representing entities in the aspect. 
 
-### 3.3. Create a TSV file of mappings from QueryIds/EntityIds to QueryNames/EntityNames
+### 3.3. Create a TSV file of mappings from QueryIds/EntityIds/AspectIds to QueryNames/EntityNames/EntityIds
 The corresponding python scripts can be used for this purpose.
 ```
 python3 create_query_id_to_name_mapping.py --outlines $outlines_file --output $output_file --query-model $query_model
 python3 create_entity_id_to_name_mapping.py --corpus $paragraph_cbor --save $output_file 
+python3 create_aspect_id_to_entity_mapping.py --corpus-dir $corpus_dir --save $output_file 
 ```
 - `outlines_file`: Available with the TREC CAR dataset. We need to use the outlines file corresponding to the benchmark we are using. For example, for **BenchmarkY1-Train**, the outlines file to be used is **train.pages.cbor-outlines.cbor**. 
 - `query_model`: Should be either `title` (for page-level queries) or `section` (for section-level queries). 
 - `paragraph_cbor`: `paragraphCorpus` available with the TREC CAR dataset. 
+- `corpus_dir`: The directory containing the aspect-linked CAR corpus.
 
 Note that the above scripts write the output in a TSV format, hence the file names should end with `.tsv`. 
 
@@ -175,7 +177,7 @@ java -jar SIGIR2021-Short-Final-Code-Release-1.0-SNAPSHOT-jar-with-dependencies.
 - `catalog_index`: Path to the catalog index.
 - `query_id_to_name_file`: File containing mappings from QueryIds to QueryNames.
 - `save_dir`: Directory where the run file would be saved.
-- `aspect_to_entity_file`: File containing mapping from EntityAspectIs to EntityId.
+- `aspect_to_entity_file`: File containing mapping from EntityAspectIs to EntityId (Section [3.3](https://github.com/shubham526/SIGIR2021-Entity-Retrieval/wiki/Entity-Retrieval-Using-Fine-Grained-Entity-Aspects/_edit#33-create-a-tsv-file-of-mappings-from-queryidsentityidsaspectids-to-querynamesentitynamesentityids)).
 - `top_k`: Top-K aspects for each query.
 
 ### 4.2. Aspect Features
