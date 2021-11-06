@@ -25,10 +25,23 @@ We use two datasets in this work:
 | Entity Aspect Linking | [Paper](https://dl.acm.org/doi/pdf/10.1145/3340531.3412875?casa_token=bNgvzT92kXEAAAAA:2Tb4gn9b8H_yR7SMvrj5z1b69PBAqqM1O3WzyDKxvNG7FlFMx4MGPhVtn0osP7cg3z2LaCKx9js) |[Data Release](https://www.cs.unh.edu/~dietz/eal-dataset-2020/) | Aspect Catalog |
 
 ### 1.2. Resources For This Work
+#### 1.2.1. Pre-Built Lucene Indexes
+You can download the Lucene indexes used in this work below. These indexes were built using Lucene v8.7.0. Alternatively, you could also create your own indexes using the data (see below). 
+| Resource  | Size  | Link | Checksum |
+|:----------|:------|:-----|:---------|
+| Aspect Linked CAR Corpus Index  |  15.1G | [[OneDrive]](https://universitysystemnh-my.sharepoint.com/:u:/r/personal/sc1242_usnh_edu/Documents/SIGIR2021-Short-Entity-Ranking/aspect-linked-corpus.lucene.tar.gz?csf=1&web=1&e=iASlYt) | `9e7f4168c90c22e48fe0ceac01dc661f`
+| Aspect Catalog Index  |  11.8G | [[OneDrive]](https://universitysystemnh-my.sharepoint.com/:u:/r/personal/sc1242_usnh_edu/Documents/SIGIR2021-Short-Entity-Ranking/aspect-catalog.lucene.tar.gz?csf=1&web=1&e=AgqJXv) | `21e820b45cfaf04d7880b9243587efe5`
+| Entity Index  |  7.15G | [[OneDrive]](https://universitysystemnh-my.sharepoint.com/:u:/r/personal/sc1242_usnh_edu/Documents/SIGIR2021-Short-Entity-Ranking/entity.lucene.tar.gz?csf=1&web=1&e=mNnkbt) | `a9c12018c6a1e4552fff0c5469140431`
+| Page Index  |  12.5G | [[OneDrive]](https://universitysystemnh-my.sharepoint.com/:u:/r/personal/sc1242_usnh_edu/Documents/SIGIR2021-Short-Entity-Ranking/page.lucene.tar.gz?csf=1&web=1&e=UnVXKm) | `080e3a9032e34795b45c0e6a32ed3a8f`
+| Section Index  |  16.4G | [[OneDrive]](https://universitysystemnh-my.sharepoint.com/:u:/r/personal/sc1242_usnh_edu/Documents/SIGIR2021-Short-Entity-Ranking/section.lucene.tar.gz?csf=1&web=1&e=Gq6uE8) | `711809c308fa2314aa34da77f8a8d938`
+| Paragraph Index  |  12.6G | [[OneDrive]](https://universitysystemnh-my.sharepoint.com/:u:/r/personal/sc1242_usnh_edu/Documents/SIGIR2021-Short-Entity-Ranking/paragraph.lucene.tar.gz?csf=1&web=1&e=oihVkX) | `c241e6f0e490bfd598ea3cb1883e56ea`
 
-1. **Aspect Linked Corpus.** Click [here](https://www.cs.unh.edu/~dietz/eal-linked-wiki-paragraphs-v0.9/) for more information on entity aspects and to download the aspect-linked TREC CAR corpus used in this work.
-2. **Our features and Other Data.**
-Click [here](https://unh.box.com/s/oj9bsxlfl5cwusi9iboo61rib1di3lhd) to download a tar file that contains the passage rankings, entity rankings, support passage rankings, various ground truth files, feature files, etc. used in this work. 
+#### 1.2.2. Others
+
+| Resource  | Size  | Link | Checksum |
+|:----------|:------|:-----|:---------|
+| Aspect Linked CAR Corpus  |  8.3G | [[Webpage]](https://www.cs.unh.edu/~dietz/eal-linked-wiki-paragraphs-v0.9/)  | --
+| Our features and Other Data  |  1.37G | [[OneDrive]](https://universitysystemnh-my.sharepoint.com/:u:/r/personal/sc1242_usnh_edu/Documents/SIGIR2021-Short-Entity-Ranking/sigir2021-entity-ranking.tar.gz?csf=1&web=1&e=dt9epT) | `274bec7e0b9e8070de317f3990f9ae1b`
 
 ## 2. Necessary Installations
 
