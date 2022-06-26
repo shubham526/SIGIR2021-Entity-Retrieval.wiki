@@ -266,7 +266,7 @@ java -jar SIGIR2021-Short-Final-Code-Release-1.0-SNAPSHOT-jar-with-dependencies.
 - `take_k_terms`: Number of expansion terms to use. We use 100.
 - `take_k_docs`: Number of expansion passages to use. We use 50.
 - `analyzer`: Type of Lucene analyzer to use. Possible values:  _"std"_ ([Standard Analyzer](https://lucene.apache.org/core/8_7_0/core/index.html)) or _"eng"_ ([English Analyzer](https://lucene.apache.org/core/8_1_1/analyzers-common/org/apache/lucene/analysis/en/EnglishAnalyzer.html)). We use "eng". 
--`similarity`: Similarity to use for retrieval. Possible values: _"bm25"_(BM25 Similarity), _"lmjm"_(Language Models with Jelinek-Mercer Smoothing), or _"lmds"_ (Language Models with Dirichlet Smoothing). We use all three and create different run files. Each run file is then used as a feature. 
+- `similarity`: Similarity to use for retrieval. Possible values: _"bm25"_(BM25 Similarity), _"lmjm"_(Language Models with Jelinek-Mercer Smoothing), or _"lmds"_ (Language Models with Dirichlet Smoothing). We use all three and create different run files. Each run file is then used as a feature. 
 
 3. **Support Passage Query Expansion.**
 ```
