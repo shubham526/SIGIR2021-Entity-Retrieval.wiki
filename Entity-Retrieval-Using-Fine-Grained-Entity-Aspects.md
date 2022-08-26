@@ -7,7 +7,7 @@ This is an online appendix for the paper. This page contains:
 Shield: [![CC BY-SA 4.0][cc-by-sa-shield]][cc-by-sa]
 
 All data associated with this work is licensed and released under a
-[Creative Commons Attribution-ShareAlike 4.0 International License][cc-by-sa].
+[Creative Commons Attribution-ShareAlike 4.0 International License][cc-by-sa]. The TREC Complex Answer Retrieval and entity aspect linking datasets have their individual licenses. For details, check the respective web pages.
 
 [![CC BY-SA 4.0][cc-by-sa-image]][cc-by-sa]
 
@@ -16,7 +16,7 @@ All data associated with this work is licensed and released under a
 [cc-by-sa-shield]: https://img.shields.io/badge/License-CC%20BY--SA%204.0-lightgrey.svg
 
 ## 1. Downloads
-### 1.1. Datasets
+### 1.1. Publicly available datasets
 We use two datasets in this work:
 
 | Dataset | Paper | Link | Resources Used |
@@ -24,7 +24,7 @@ We use two datasets in this work:
 | TREC Complex Answer Retrieval (CAR) | [Paper](https://trec.nist.gov/pubs/trec26/papers/Overview-CAR.pdf)|[Data Release](http://trec-car.cs.unh.edu/datareleases/) | BenchmarkY1-Train and BenchmarkY2-Test |
 | Entity Aspect Linking | [Paper](https://dl.acm.org/doi/pdf/10.1145/3340531.3412875?casa_token=bNgvzT92kXEAAAAA:2Tb4gn9b8H_yR7SMvrj5z1b69PBAqqM1O3WzyDKxvNG7FlFMx4MGPhVtn0osP7cg3z2LaCKx9js) |[Data Release](https://www.cs.unh.edu/~dietz/eal-dataset-2020/) | Aspect Catalog |
 
-### 1.2. Resources For This Work
+### 1.2. Resources released with this work
 #### 1.2.1. Pre-Built Lucene Indexes
 You can download the Lucene indexes used in this work below. These indexes were built using Lucene v8.7.0. Alternatively, you could also create your own indexes using the data (see below). 
 | Resource  | Size  | Link | Checksum |
