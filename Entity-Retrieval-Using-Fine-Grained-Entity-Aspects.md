@@ -45,8 +45,6 @@ You can download the Lucene indexes used in this work below. These indexes were 
 
 ## 2. Necessary Installations
 
-
-
 **Coding.** The code is partially in Java and partially in Python. Hence, you would also need both Java and Python installed on your system. The code has been tested using **Java openJDK 13** and **Python 3.7**. 
 
 **Libraries.** To run the code, the following libraries need to be installed:
@@ -60,10 +58,28 @@ You can download the Lucene indexes used in this work below. These indexes were 
 
 The python scripts have a help function which may be called using the `--help` option with then script. For example, `python bert_entity_rerank.py --help`.
 
-## 3. Create The Initial Resources
+## 3. :exclamation: **Data leakage for TREC CAR**
+
+In the construction of the CAR `AllButBenchmark` dataset, the organizers utilized several metadata fields, one of which was `inlinks` (links from other Wikipedia pages to the current page). The ground truth for each query was created by incorporating all entity links from the corresponding article. Consequently, all true entities possess an `inlink` from the query entity.
+
+However, the `page` index we used only contained full text and lacked meta fields. This led to a conundrum when calculating the entity expansion (such as ECM, ECM-RM, ECM-Psg), where we relied on inlinks from the entity index. One of the complications arose from the fact that we couldn't exclude all query entities from inlinks because any page could potentially serve as a query. For instance, a page titled "Large Train" could be a valid query.
+
+To overcome these challenges, we implemented a solution referred to as "killed" runs. The essence of this solution lies in the careful construction of an expansion distribution over entities, where we always filter out the query entity - in other words, any entity that has the same ID as the query entity. This methodology involves developing versions of the entity link expansion similar to RM3 (where you divide by the total number of entity mentions).
+
+In addition, we experimented with an NER `PageViaSection` approach. This method deploys section path queries for each section, following which, it aggregates all rankings via either Reciprocal Rank (RecipRank) or Rank Score Normalization, as used in RM3. In the latter case, the scores are represented as a renormalized multinomial distribution.
+
+## 4. :exclamation: **New results/data for BERT-ER on TREC CAR**
+
+Following the identification of the data leakage described above, we re-ran our code using new runs on TREC CAR. You can find the new runs, data, models, etc. for the CAR dataset below.
+
+| Resource | Comments |
+|:--------|:-------------|
+| [CAR](https://universitysystemnh-my.sharepoint.com/:u:/g/personal/sc1242_usnh_edu/EW9WJ_NvxZ1Kvj3hQ738TVYBno8FOGc17xRomEUoc9rwDQ?e=dzsWbY) | New data, runs, and trained models for TREC CAR dataset.|
+
+## 5. Create The Initial Resources
 Before running the code to produce the runs files (features), we need several resources such as an index of all paragraphs in the TREC CAR corpus, index of all aspects in the aspect catalog, etc. Below, we show how to create these resources. 
 
-### 3.1. Create a Lucene Index of Aspect-linked CAR Corpus
+### 5.1. Create a Lucene Index of Aspect-linked CAR Corpus
 Download the aspect-linked TREC CAR corpus from the link above. An index of this corpus can be created as follows:
 ```java
 java -jar SIGIR2021-Short-Final-Code-Release-1.0-SNAPSHOT-jar-with-dependencies.jar index-corpus $path_to_corpus_dir $index
@@ -129,7 +145,7 @@ The index is created using Lucene. We use Lucene v8.7.0 in this work.
     }
 ```
 
-### 3.2. Create a Lucene Index of the Aspect Catalog
+### 5.2. Create a Lucene Index of the Aspect Catalog
 The aspect catalog can be found in the EAL dataset (link above). An index of this catalog can be created as follows:
 ```
 java -jar SIGIR2021-Short-Final-Code-Release-1.0-SNAPSHOT-jar-with-dependencies.jar index-catalog $path_to_catalog_dir $index
@@ -140,7 +156,7 @@ The index created above contains the following information:
 - `Text`: Text of the aspect, i.e., the text from the section on the Wikipedia page of the linked entity.
 - `Entities`: JSON-encoded strings representing entities in the aspect. 
 
-### 3.3. Create a TSV File of Mappings 
+### 5.3. Create a TSV File of Mappings 
 1. Mapping from QueryIds to QueryNames
 ```
 python3 create_query_id_to_name_mapping.py --outlines $outlines_file --output $output_file --query-model $query_model
@@ -176,7 +192,7 @@ def read_tsv(file: str) -> Dict[str, str]:
 ```
 Analogously, `read_tsv` may also be written in another language such as Java.
 
-### 3.4. Create a TSV File of Query Annotations
+### 5.4. Create a TSV File of Query Annotations
 The baselines _Wiki2Vec-ReRank_ and _BERT-ReRank_ in the paper need entity link annotations for the queries. We use TagMe entity linker for this purpose.
 ```
 python3 create_query_annotations.py --queries $queries_file --save $output_file
@@ -194,7 +210,7 @@ python3 create_query_annotations.py --queries $queries_file --save $output_file
 
 The entity annotation can be loaded using Python's `json` module: `json.loads(annotation)`. 
 
-### 3.5. Create an entity support passage run file
+### 5.5. Create an entity support passage run file
 ```
 java -jar SIGIR2021-Short-Final-Code-Release-1.0-SNAPSHOT-jar-with-dependencies.jar make-support-psg-run $index $passage_run $entity_run $output_dir $parallel
 ```
@@ -204,9 +220,9 @@ java -jar SIGIR2021-Short-Final-Code-Release-1.0-SNAPSHOT-jar-with-dependencies.
 - `output_dir`: Directory where output run file will be written.
 - `parallel`: Whether to run the code in parallel. Use `-Djava.util.concurrent.ForkJoinPool.common.parallelism=N` to set the number of threads.
 
-## 4. Create the run files
+## 6. Create the run files
 In this work, we create several run files and use them as features in a Learning-To-Rank framework  (see below). Below, we show how to create the run files used in this work.
-### 4.1. Baselines
+### 6.1. Baselines
 1. **Wiki2Vec-ReRank.** Re-implementation of the entity ranking method from [Gerritse et al., 2020](https://arxiv.org/abs/2005.02843). 
 ```
 python3 wiki2vec-rerank.py --run $run --annotations $query_annotations --wiki2vec $wiki2vec_embeddings --entity-id-to-name $entity_id_to_name_file --top-k $K --save $output_file
@@ -234,7 +250,7 @@ java -jar SIGIR2021-Short-Final-Code-Release-1.0-SNAPSHOT-jar-with-dependencies.
 - `aspect_to_entity_file`: File containing mapping from EntityAspectIs to EntityId (Section [3.3](https://github.com/shubham526/SIGIR2021-Entity-Retrieval/wiki/Entity-Retrieval-Using-Fine-Grained-Entity-Aspects#33-create-a-tsv-file-of-mappings-from-queryidsentityidsaspectids-to-querynamesentitynamesentityids)).
 - `top_k`: Top-K aspects for each query.
 
-### 4.2. Aspect Features
+### 6.2. Aspect Features
 1. **Aspect Retrieval + Aspect Link PRF.** This is a combination of AspectRetrieval and AspectLinkPRF where aspects retrieved with the query are filtered using the candidate set.
 ```
 java -jar SIGIR2021-Short-Final-Code-Release-1.0-SNAPSHOT-jar-with-dependencies.jar aspect-ret-aspect-link-prf $paragraph_index $passage_ranking $output_dir $K
@@ -279,7 +295,7 @@ The arguments have the same meaning as those described in (2) above.
 java -jar SIGIR2021-Short-Final-Code-Release-1.0-SNAPSHOT-jar-with-dependencies.jar support-psg-aspect-link-prf $paragraph_index $support_passage_ranking $output_dir 
 ```
 
-### 4.3. Entity Features
+### 6.3. Entity Features
 we use a Wikipedia dump from 2016 (_unprocessedAllButBenchmark v2.1_), and a corpus of English Wikipedia paragraphs (_paragraphCorpus_) provided with the CAR dataset to create a search index representing each of the following:
 - `Page`: Full-text of the Wikipedia page, including the title, headings, and paragraphs. 
 - `Entity`: Knowledge Graph representation of all entities, including the name of the entity and the lead text of the entity's Wikipedia page. 
@@ -293,7 +309,7 @@ Using a query and each index above, we produce entity rankings using the followi
 
 **Create run files.** The repository contains a bash script called `query_car.sh`. Change the values in the script to correctly point to the resources on your system. Then execute the script as follows: `./query_car.sh page` for page-level runs and `./query_car.sh section` for section-level runs. 
 
-## 5. Learning-to-rank and ENT-Rank
+## 7. Learning-to-rank and ENT-Rank
 - We perform our learning-to-rank experiments using the toolkit `ranklips`. Read about it [here](https://www.cs.unh.edu/~dietz/rank-lips/).
 - We use an easy-to-use ranklips version of [ENT-Rank](https://www.cs.unh.edu/~dietz/appendix/ent-rank/) called `ent-ranklips`. Read about it [here](https://www.cs.unh.edu/~dietz/ent-rank-lips/). 
 
