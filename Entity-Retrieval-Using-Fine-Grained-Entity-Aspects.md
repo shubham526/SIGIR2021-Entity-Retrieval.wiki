@@ -68,7 +68,7 @@ To overcome these challenges, we implemented a solution referred to as "killed" 
 
 In addition, we experimented with an NER `PageViaSection` approach. This method deploys section path queries for each section, following which, it aggregates all rankings via either Reciprocal Rank (RecipRank) or Rank Score Normalization, as used in RM3. In the latter case, the scores are represented as a renormalized multinomial distribution.
 
-## 4. :exclamation: **New results/data for BERT-ER on TREC CAR**
+## 4. :exclamation: **New results/data on TREC CAR**
 
 Following the identification of the data leakage described above, we re-ran our code using new runs on TREC CAR. You can find the new runs, data, models, etc. for the CAR dataset below.
 
